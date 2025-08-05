@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+body{
+  background-color:#e5e0e0;
+  color:#fff;
+  font-family: "DM Sans",sans-serif;
+}
+
+@layer base{
+  h2{
+    @apply text-2xl;
+  }
+  p{
+    @apply text-sm;
+  }
+
+  button{
+    @apply bg-[#667067] p-[.4em] outline-0 border-0 rounded-md cursor-pointer;
+  }
+  input{
+    @apply p-[.5em] bg-gray-300 w-full inset-0 border-0 mt-0 outline-0 text-black rounded-sm;
+  }
+
+  label{
+    @apply text-black;
+  }
+  form {
+    @apply p-[1em] bg-white rounded-sm flex flex-col space-y-5 w-[25vw] h-[28vw] min-w-[250px] min-h-[300px] max-w-[600px] max-h-[720px];
+  }
+
+
+  form button{
+    @apply mt-auto;
+  }
+
+  img{
+    @apply w-full h-full aspect-[9/16] object-cover overflow-hidden;
+  }
+}
+
+@layer components{
+  nav{
+    @apply flex items-center justify-between px-[1em] py-[1.2em] border-b-[0px] gap-2  
+      text-white bg-[#667067] fixed w-[100%] top-0 left-0 z-10 font-extrabold;
+  }
+
+  ul{
+    @apply flex items-center justify-evenly gap-5;
+  }
+
+  li{
+    @apply  cursor-pointer text-sm font-medium transition hover:text-[#ec9d73];
+  }
+
+  .auth-wrap{
+    @apply bg-[rgba(190,186,179)];
+  }
+
+  .card{
+    @apply rounded-lg w-[20vw] h-[25vw]  min-w-[250px] min-h-[300px] max-w-[600px] max-h-[720px] flex flex-col mt-5 
+    overflow-hidden bg-[#121111] text-green-500 p-3 cursor-pointer font-[Roboto];
+  }
+
+  .blocks-container{
+    @apply fixed top-0 left-0 w-full h-screen flex flex-col pointer-events-none z-50
+  }
+
+  .row{
+    @apply flex-1 w-full flex;
+  }
+
+  .block{
+    @apply relative flex-1 bg-[#667067] -m-[0.25px] will-change-transform; 
+  }
+
+  .transition-in .block{
+    @apply origin-top;
+  }
+
+  .transition-out .block{
+    @apply origin-bottom;
+  }
+}
